@@ -11,7 +11,7 @@ import java.util.UUID;
 public class User {
     @Id
     @Column(nullable = false, updatable = false)
-    private UUID id;
+    private Integer id;
     @Column(nullable = false)
     private String name;
     @Column(nullable = false, unique = true)
@@ -19,7 +19,7 @@ public class User {
     @Column(nullable = false)
     private String password;
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(columnDefinition = "varchar(50)", nullable = false)
     private Role role;
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -32,7 +32,6 @@ public class User {
 
     @PrePersist
     public void prePersist() {
-        this.id = UUID.randomUUID();
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }
@@ -42,7 +41,7 @@ public class User {
         this.updatedAt = LocalDateTime.now();
     }
 
-    public UUID getId() {
+    public Integer getId() {
         return id;
     }
 
