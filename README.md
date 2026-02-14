@@ -6,5 +6,5 @@ Backend rest api built with Spring boot,JWT authentication and PostgreSQL.
 - Java 17
 - Spring Boot
 - Spring security
-- PostgreSQL
+- Mysql
 - Flyway
