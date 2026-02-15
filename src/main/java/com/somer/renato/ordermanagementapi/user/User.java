@@ -1,15 +1,14 @@
-package com.somer.renato.ordermanagementapi.user.domain;
+package com.somer.renato.ordermanagementapi.user;
 
 import jakarta.persistence.*;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 @Entity
 @Table(name = "Users")
 public class User {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(nullable = false, updatable = false)
     private Integer id;
     @Column(nullable = false)
@@ -28,6 +27,13 @@ public class User {
 
     protected User() {
 
+    }
+
+    public User(String name, String email, String password, Role role) {
+        this.name = name;
+        this.email = email;
+        this.password = password;
+        this.role = role;
     }
 
     @PrePersist
